@@ -9,5 +9,5 @@ for (const lang of ['en', 'fr']) test(`${lang} page is whole`, () => {
   const html = readFileSync(`dist/${lang}/index.html`, 'utf8')
   assert.ok(!/undefined|\[object/.test(html.split('<script>\n')[0].replace(/<style>[\s\S]*?<\/style>/, '')))
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), `missing #${id}`)
-  for (const [, f] of html.matchAll(/(\/(?:img|fonts)\/[\w.-]+)/g)) assert.ok(existsSync(`dist${f}`), `missing ${f}`)
+  for (const [, f] of html.matchAll(/(\/(?:img|fonts|audio)\/[\w.-]+)/g)) assert.ok(existsSync(`dist${f}`), `missing ${f}`)
 })
