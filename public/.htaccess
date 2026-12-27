@@ -1,9 +1,25 @@
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteBase /
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{REQUEST_FILENAME} !-l
-  RewriteRule . /index.html [L]
+RewriteEngine On
+# First visit: the browser's language picks the page.
+RewriteCond %{HTTP:Accept-Language} ^fr [NC]
+RewriteRule ^$ /fr/ [R=302,L]
+RewriteRule ^$ /en/ [R=302,L]
+# Addresses of the previous site.
+RewriteRule ^fr/(blog|ledonna)(/.*)?$ /fr/ [R=301,L]
+RewriteRule ^en/(blog|ledonna)(/.*)?$ /en/ [R=301,L]
+RewriteRule ^it(/.*)?$ /en/ [R=301,L]
+</IfModule>
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header merge Vary "Accept-Language"
+<FilesMatch "\.(webp|jpg|woff2|svg)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
 </IfModule>
