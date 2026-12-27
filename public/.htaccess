@@ -3,6 +3,12 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# Country from the visitor's IP address. An Indian visitor gets the Indian page, unless they chose the euro prices (kept for 30 days).
+RewriteCond %{QUERY_STRING} (^|&)region=eu(&|$)
+RewriteRule ^(en|fr)/$ - [CO=region:eu:.salutdonna.com:43200:/:secure,L]
+RewriteCond %{ENV:GEOIP_COUNTRY_CODE} =IN
+RewriteCond %{HTTP_COOKIE} !(^|;\s*)region=eu
+RewriteRule ^(en/)?$ /in/ [R=302,L]
 # First visit: the browser's language picks the page.
 RewriteCond %{HTTP:Accept-Language} ^fr [NC]
 RewriteRule ^$ /fr/ [R=302,L]
