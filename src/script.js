@@ -5,12 +5,15 @@ const day=$('#day'),sc=$$('.sc'),tabs=$$('.tabs a'),clock=$('#clock'),bar=$('.ba
 const parts=sc.map(s=>$$('.ln,.note',s));
 function frame(){q=0;const vh=innerHeight,y=scrollY;bar.classList.toggle('on',y>vh*.8);hero.style.setProperty('--h',cl(y/vh));
 const r=say.getBoundingClientRect(),p=cl((vh*.82-r.top)/(r.height+vh*.34));words.forEach((w,i)=>w.style.setProperty('--o',.16+.84*cl(p*words.length*1.05-i)));
-if(!mm.matches)return;const u=cl(-day.getBoundingClientRect().top/(vh*1.25),0,N-.001),k=Math.floor(u);
+if(!mm.matches)return;const u=cl(-day.getBoundingClientRect().top/vh,0,N-.001),k=Math.floor(u);
 sc.forEach((s,i)=>{const q=u-i,inn=i===0?1:cl((q+.16)/.16),a=(i===0?1:cl((q-.0)/.07))*(i===N-1?1:1-cl((q-.86)/.08));s.style.setProperty('--in',inn);s.style.setProperty('--a',q<-.2?0:a);s.style.setProperty('--p',cl(q));s.classList.toggle('on',i===k);s.inert=i!==k;parts[i].forEach((e,j)=>e.classList.toggle('s',q>=.07+j*.115))});
 tabs.forEach((t,i)=>{t.classList.toggle('on',i===k);i===k?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current')});
 const f=cl((u-k-.8)/.2),m=Math.round(T[k]+(k<N-1?(T[k+1]-T[k])*f:0));clock.textContent=String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
 let q=0;const ask=()=>q||(q=requestAnimationFrame(frame));addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);mm.addEventListener('change',()=>{sc.forEach(s=>s.inert=false);ask()});frame();
-tabs.forEach((t,i)=>t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:day.getBoundingClientRect().top+scrollY+innerHeight*1.25*(i+.66),behavior:'smooth'})}));
+tabs.forEach((t,i)=>t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:day.getBoundingClientRect().top+scrollY+innerHeight*(i+.66),behavior:'smooth'})}));
 const rail=$('#rail'),pv=$('#pv'),nx=$('#nx'),st=()=>{pv.disabled=rail.scrollLeft<8;nx.disabled=rail.scrollLeft+rail.clientWidth>rail.scrollWidth-8};pv.onclick=()=>rail.scrollBy({left:-424,behavior:'smooth'});nx.onclick=()=>rail.scrollBy({left:424,behavior:'smooth'});rail.addEventListener('scroll',st,{passive:true});st();
 const money=new Intl.NumberFormat(document.documentElement.lang==='fr'?'fr-FR':'en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+// A visitor who came from a campaign keeps that campaign on the way to sign-up. Nothing is stored here.
+const came=[...new URLSearchParams(location.search)].filter(([k])=>/^(utm_(source|medium|campaign|content|term)|gclid|fbclid|ref)$/.test(k));
+if(came.length)$$('a[href*="/signup?"]').forEach(a=>{const u=new URL(a.href);u.search=new URLSearchParams(came);a.href=u});
 const n=$('#n'),m=$('#m'),calc=()=>{$('#no').textContent=n.value;$('#mo').textContent=(+m.value).toLocaleString(document.documentElement.lang);$('#t').textContent=money.format(n.value*m.value*.4+2)};n.oninput=m.oninput=calc;calc();
