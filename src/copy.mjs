@@ -1,6 +1,7 @@
-// Every word on the site. Both languages must have the same shape (checked by site.test.mjs).
+// Every word on the site. Both languages must have the same shape (checked by site.test.mjs). `india` is the English page with rupee prices and Indian examples.
 export const en = {
-  lang: 'en', other: 'fr', otherName: 'Français', locale: 'en_IE',
+  lang: 'en', path: 'en', hreflang: 'en', app: 'https://france.salutdonna.com', img: '', other: 'fr', otherName: 'Français', locale: 'en_IE',
+  money: { rate: .4, number: 2, currency: 'EUR', locale: 'en-IE' }, region: ['Prices in rupees, for India', '/in/'],
   title: 'Salut Donna: the AI phone agent for small and mid-size companies',
   description: 'Donna answers your company’s phone day and night, and writes down who called and why. €0.40 a minute. Designed and built in Paris.',
   nav: ['Your company', 'Pricing', 'Sign in'], navLabel: 'Main', cta: 'Create my free account', price: 'Try her free',
@@ -70,7 +71,8 @@ export const en = {
 }
 
 export const fr = {
-  lang: 'fr', other: 'en', otherName: 'English', locale: 'fr_FR',
+  lang: 'fr', path: 'fr', hreflang: 'fr', app: 'https://france.salutdonna.com', img: '', other: 'en', otherName: 'English', locale: 'fr_FR',
+  money: { rate: .4, number: 2, currency: 'EUR', locale: 'fr-FR' }, region: ['Prix en roupies, pour l’Inde', '/in/'],
   title: 'Salut Donna : l’agent téléphonique IA des petites et moyennes entreprises',
   description: 'Donna répond au téléphone de votre entreprise, jour et nuit, et note qui a appelé et pourquoi. 0,40 € la minute. Conçu et développé à Paris.',
   nav: ['Votre entreprise', 'Tarifs', 'Connexion'], navLabel: 'Principal', cta: 'Créer mon compte gratuit', price: 'Essai gratuit',
@@ -143,4 +145,38 @@ export const fr = {
 export const calls = {
   en: ['You are speaking with an AI assistant. This call is recorded to help the business serve you better. Hello, thank you for calling Morel Heating. How can I help you today?', 'Hi there, we’ve had no hot water since last night.', 'I’m sorry to hear that. Is this a boiler issue, and is there a light showing on the boiler?', 'Yes, it’s a gas boiler. There’s a red light on the front.', 'Thanks. What’s the address where the boiler is?', 'It’s 12 Canal Street.', 'Thank you. What’s the best callback name and number?', 'My name’s Paul Martin. The number is 020 7946 0958.', 'Thanks, Paul Martin. I’ve got 020 7946 0958. The team will call you back soon.', 'Yes, that’s right. Thanks very much. Bye.', 'You’re welcome, thank you for calling Morel Heating. Goodbye.'],
   fr: ['Vous parlez avec un assistant IA. Cet appel est enregistré afin que l’entreprise puisse mieux vous servir. Bonjour, merci d’avoir appelé Chauffage Morel. Comment puis-je vous aider aujourd’hui ?', 'Bonjour, je vous appelle parce que nous n’avons plus d’eau chaude depuis hier soir.', 'D’accord. Quel type de chaudière avez-vous ?', 'Oui, c’est une chaudière à gaz. Il y a un voyant rouge allumé.', 'Merci. Quelle est votre adresse ?', 'C’est au 12, rue du Canal.', 'Merci. Quel est votre nom, s’il vous plaît ?', 'Je m’appelle Paul Martin. Mon numéro, c’est le 06 39 98 24 17.', 'Merci, M. Martin. Je répète le numéro : 06 39 98 24 17. L’équipe va vous rappeler. Merci, et bonne journée.', 'Oui, c’est bien ça. Merci beaucoup, au revoir.', 'Au revoir, et merci.'],
+}
+
+const scenes = [
+  { id: 'factory', time: '08:10', tab: 'Manufacturer', company: 'Precision parts maker, Pune', title: 'The lathe won’t wait. Neither will the caller.',
+    call: ['Hello, we need 200 aluminium brackets. Can you quote?', 'We machine aluminium, yes. Do you have a drawing ready?', 'I do. Who should I send it to?', 'I’ll pass this to Mahesh. What number should he call?'],
+    note: ['Quote request', '200 aluminium brackets, drawing ready', 'Mahesh to call back'] },
+  { id: 'installer', time: '09:40', tab: 'AC service', company: 'AC repair service, Chennai', title: 'Two hands in the AC. None on the phone.',
+    call: ['Our AC has stopped cooling since last night.', 'I’m sorry to hear that. Is it a split AC?', 'Yes, and water is dripping inside.', 'I’ll tell the team. What’s your address, and the best number?'],
+    note: ['AC repair', 'Not cooling, water dripping from a split AC', 'Team to call back'] },
+  { id: 'ecommerce', time: '11:15', tab: 'Online shop', company: 'Online homeware shop, Jaipur', title: 'Forty parcels to pack. One question about Kochi.',
+    call: ['Do you deliver to Kochi?', 'We do. It takes three to five working days.', 'And if the bowl doesn’t suit my kitchen?', 'You can return it within 7 days, unused.'],
+    note: ['Delivery and returns', 'Kochi, 7-day returns', 'Answered on the call'] },
+  { id: 'agency', time: '14:00', tab: 'Agency', company: 'Marketing agency, Bengaluru', title: 'One client in the room. Another on the line.',
+    call: ['We’re looking for an agency to relaunch our hotel.', 'Lovely. When do you open?', 'In May. Twelve rooms, by the sea.', 'Thank you. What number should Ananya call you on?'],
+    note: ['New business', 'Hotel relaunch, 12 rooms, opens in May', 'Ananya to call back'] },
+  { id: 'estate', time: '16:30', tab: 'Property', company: 'Property agency, Mumbai', title: 'Showing one flat. Asked about the next.',
+    call: ['Is the 2 BHK near the station still available?', 'Yes, it is. Would you like to see it?', 'Saturday morning, if I can.', 'I’ll pass that on. May I have your name and number?'],
+    note: ['Viewing request', '2 BHK near the station, Saturday morning', 'Team to confirm'] },
+  { id: 'training', time: '19:45', tab: 'Training centre', company: 'Vocational training centre, Lucknow', title: 'The evening batch has started. So have the calls.',
+    call: ['When does the next electrician course start?', 'On the 12th. It runs for five weeks.', 'Can I pay the fees in parts?', 'That’s one for our team. What number can they reach you on?'],
+    note: ['Course enquiry', 'Electrician course, fees in parts', 'Team to call back'] },
+]
+const swap = (list, i, v) => list.map((x, j) => (j === i ? v : x))
+export const india = {
+  ...en, path: 'in', hreflang: 'en-IN', app: 'https://donna.salutdonna.com', img: 'in-', locale: 'en_IN', other: null,
+  money: { rate: 9, number: 750, currency: 'INR', locale: 'en-IN' }, region: ['Prices in euros, for other countries', '/en/?region=eu'],
+  title: 'Salut Donna India: the AI phone agent for small and mid-size companies',
+  description: 'Donna answers your company’s phone day and night, in English or Hindi, and writes down who called and why. ₹9 a minute.',
+  hear: null, scenes, // no sample call: the recordings on the other pages are not of the Indian service
+  cards: swap(swap(en.cards, 0, ['Day and night.', 'Lunch, festivals, Sunday evening. <b>She picks up.</b>']), 1, ['Namaste. Hello.', 'She talks with your callers <b>in Hindi or English.</b>']),
+  bill: [en.bill[0], en.bill[1], [en.bill[2][0], '₹750 a month'], [en.bill[3][0], '₹9 a minute']],
+  tryNote: 'We offer a limited number of free trials each day. The sign-up page tells you if one is available. If not, ₹90 buys about ten minutes.',
+  bigPrice: '₹9', priceLead: 'Plus ₹750 a month for her phone number. <b>No monthly plan.</b>', totalStart: '₹2,910',
+  faq: swap(en.faq, 0, [en.faq[0][0], 'Yes. Talk to her in your browser, with no phone number and no card. When a free trial is available, your first 3 minutes cost nothing. After that, add credits from ₹90.']),
 }

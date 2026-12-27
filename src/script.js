@@ -12,8 +12,8 @@ const f=cl((u-k-.8)/.2),m=Math.round(T[k]+(k<N-1?(T[k+1]-T[k])*f:0));clock.textC
 let q=0;const ask=()=>q||(q=requestAnimationFrame(frame));addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);mm.addEventListener('change',()=>{sc.forEach(s=>s.inert=false);ask()});frame();
 tabs.forEach((t,i)=>t.addEventListener('click',e=>{e.preventDefault();scrollTo({top:day.getBoundingClientRect().top+scrollY+innerHeight*(i+.66),behavior:'smooth'})}));
 const rail=$('#rail'),pv=$('#pv'),nx=$('#nx'),st=()=>{pv.disabled=rail.scrollLeft<8;nx.disabled=rail.scrollLeft+rail.clientWidth>rail.scrollWidth-8};pv.onclick=()=>rail.scrollBy({left:-424,behavior:'smooth'});nx.onclick=()=>rail.scrollBy({left:424,behavior:'smooth'});rail.addEventListener('scroll',st,{passive:true});st();
-const money=new Intl.NumberFormat(document.documentElement.lang==='fr'?'fr-FR':'en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const M=JSON.parse($('.calc').dataset.m),money=new Intl.NumberFormat(M.locale,{style:'currency',currency:M.currency,maximumFractionDigits:0});
 // A visitor who came from a campaign keeps that campaign on the way to sign-up. Nothing is stored here.
 const came=[...new URLSearchParams(location.search)].filter(([k])=>/^(utm_(source|medium|campaign|content|term)|gclid|fbclid|ref)$/.test(k));
 if(came.length)$$('a[href*="/signup?"]').forEach(a=>{const u=new URL(a.href);u.search=new URLSearchParams(came);a.href=u});
-const n=$('#n'),m=$('#m'),calc=()=>{$('#no').textContent=n.value;$('#mo').textContent=(+m.value).toLocaleString(document.documentElement.lang);$('#t').textContent=money.format(n.value*m.value*.4+2)};n.oninput=m.oninput=calc;calc();
+const n=$('#n'),m=$('#m'),calc=()=>{$('#no').textContent=n.value;$('#mo').textContent=(+m.value).toLocaleString(document.documentElement.lang);$('#t').textContent=money.format(n.value*m.value*M.rate+M.number)};n.oninput=m.oninput=calc;calc();
