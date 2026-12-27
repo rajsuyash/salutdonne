@@ -1,3 +1,4 @@
+import { calls } from './copy.mjs'
 const APP = 'https://france.salutdonna.com'
 const SITE = 'https://salutdonna.com'
 const FOCUS = { factory: '55% 0%', installer: '78% 0%' }
@@ -7,6 +8,8 @@ const tie = (s) => s.replace(/ ([?!;])/g, '\u202f$1').replace(/ ([:€])/g, '\u0
 const arrow = (d) => `<svg width="10" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
 const signup = (t, spot) => `${APP}/signup?utm_source=salutdonna.com&amp;utm_medium=site&amp;utm_campaign=home-${t.lang}-${spot}`
 const lines = (pair) => pair.join('<br>')
+
+const player = (t) => (l, i) => `<div class="up" style="--d:${i}"><h3 id="h-${l}">${t.hearIn[i]}</h3><audio controls preload="metadata" src="/audio/donna-${l}.mp3" aria-labelledby="h-${l}"></audio><details><summary>${t.read}</summary><div lang="${l}">${calls[l].map((x, j) => `<p><b>${j % 2 ? t.caller : t.donna}</b> ${x}</p>`).join('')}</div></details></div>`
 
 const scene = (t) => (s, i) => `<article class="sc" id="${s.id}" data-t="${s.time}"><figure><img src="/img/${s.id}.webp" srcset="/img/${s.id}-900.webp 900w, /img/${s.id}.webp 1536w" sizes="(min-width:900px) 75vw, 92vw" alt="" style="object-position:${FOCUS[s.id] ?? '50% 0%'}" loading="lazy" width="1536" height="1024"></figure>
 <div class="tx"><p class="co"><time>${s.time}</time>${s.company}</p><h3>${s.title}</h3><div class="call">${s.call.map((x, j) => `<p class="ln ${j % 2 ? 'd' : 'c'}"><span class="vh">${j % 2 ? t.donna : t.caller}: </span>${x}</p>`).join('')}</div><dl class="note"><dt>${s.note[0]}</dt><dd>${s.note[1]}</dd><dd class="act">${s.note[2]}</dd></dl></div></article>`
@@ -22,6 +25,7 @@ export const page = (t, css, js) => tie(`<!doctype html>
 <main id="main">
 <section class="hero"><img src="/img/hero.webp" srcset="/img/hero-900.webp 900w, /img/hero.webp 1536w" sizes="(max-width:899px) 150vh, 100vw" alt="${t.heroAlt}" width="1536" height="1024" fetchpriority="high"><div class="hc w"><div><p>${t.heroSub}</p><h1>${lines(t.hero)}</h1><p class="more">${t.heroMore}</p></div><div class="buy"><a class="l" href="#try">${t.price}</a><a class="btn" href="${signup(t, 'hero')}">${t.cta}</a></div></div></section>
 <section class="say w"><p id="say">${t.say}</p></section>
+<section class="hear w" id="hear"><h2 class="up">${lines(t.hear)}</h2><p class="lead up" style="--d:1">${t.hearLead}</p><div class="two">${[t.lang, t.other].map(player(t)).join('')}</div><p class="fine">${t.hearNote}</p></section>
 <section id="who"><div class="dayh w c"><h2 class="up">${lines(t.day)}</h2><p class="lead up" style="--d:1">${t.dayLead}</p></div>
 <div class="day" id="day"><div class="stick"><div class="clock" id="clock" aria-hidden="true">${t.scenes[0].time}</div>${t.scenes.map(scene(t)).join('\n')}<nav class="tabs" aria-label="${t.choose}">${t.scenes.map((s) => `<a href="#${s.id}">${s.tab}</a>`).join('')}</nav></div></div></section>
 <section class="log w"><h2 class="up">${lines(t.log)}</h2><ol>${t.scenes.map((s) => `<li class="up"><time>${s.time}</time><b>${s.company}</b><span>${s.note[0]}. ${s.note[1]}.</span><em>${s.note[2]}</em></li>`).join('')}</ol><p class="fine">${t.example}</p></section>

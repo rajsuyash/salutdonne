@@ -8,6 +8,8 @@ export const en = {
   heroAlt: 'The owner of a small manufacturing company and a machinist measuring a metal part at the workbench',
   heroSub: 'The AI phone agent for small and mid-size companies', hero: ['Keep working.', 'Donna answers.'],
   say: 'The phone rings when your hands are full. With a client. At the machine. On a ladder. Donna picks up, answers what she can, and writes down the rest.',
+  hear: ['Hear her', 'take a call.'], hearLead: 'No hot water since last night. Donna asks what she needs, and takes the number.', hearIn: ['In English', 'In French'], read: 'Read this call',
+  hearNote: 'Test calls. The company is an example and the caller is a computer voice. Donna’s answers, and the time she takes to reply, are not edited.',
   day: ['One day.', 'Six companies.'], dayLead: 'Nobody stops working. <b>Donna takes the call.</b> Six example companies: find the one most like yours.',
   choose: 'Choose a company', caller: 'Caller', donna: 'Donna',
   scenes: [
@@ -76,6 +78,8 @@ export const fr = {
   heroAlt: 'La dirigeante d’une petite entreprise industrielle et un usineur mesurent une pièce en métal à l’établi',
   heroSub: 'L’agent téléphonique IA des petites et moyennes entreprises', hero: ['Travaillez.', 'Donna répond.'],
   say: 'Le téléphone sonne quand vous avez les mains prises. Avec un client. À la machine. Sur une échelle. Donna décroche, répond à ce qu’elle sait, et note le reste.',
+  hear: ['Écoutez-la', 'prendre un appel.'], hearLead: 'Plus d’eau chaude depuis hier soir. Donna pose les bonnes questions et note le numéro.', hearIn: ['En français', 'En anglais'], read: 'Lire cet appel',
+  hearNote: 'Appels de test. L’entreprise est un exemple et l’appelant est une voix de synthèse. Les réponses de Donna, et le temps qu’elle met à répondre, ne sont pas retouchés.',
   day: ['Une journée.', 'Six entreprises.'], dayLead: 'Personne ne s’arrête de travailler. <b>Donna prend l’appel.</b> Six entreprises en exemple : trouvez celle qui vous ressemble.',
   choose: 'Choisir une entreprise', caller: 'Appelant', donna: 'Donna',
   scenes: [
@@ -133,4 +137,10 @@ export const fr = {
   end: ['Laissez Donna', 'prendre le prochain.'], endLead: 'L’ouverture du compte est gratuite. Vous ne payez que les crédits que vous ajoutez.',
   legal: ['Conditions', 'Confidentialité', 'Remboursements', 'Aide', 'Contact'], legalLabel: 'Informations légales',
   imprint: 'Donna AI Labs Private Limited. Les photographies ont été créées par IA et ne montrent pas de vrais clients.',
+}
+
+// The two sample calls (public/audio), word for word. Recorded 2026-12-27 on the set-up customers get; the company, the caller and the numbers are made up.
+export const calls = {
+  en: ['You are speaking with an AI assistant. This call is recorded to help the business serve you better. Hello, thank you for calling Morel Heating. How can I help you today?', 'Hi there, we’ve had no hot water since last night.', 'I’m sorry to hear that. Is this a boiler issue, and is there a light showing on the boiler?', 'Yes, it’s a gas boiler. There’s a red light on the front.', 'Thanks. What’s the address where the boiler is?', 'It’s 12 Canal Street.', 'Thank you. What’s the best callback name and number?', 'My name’s Paul Martin. The number is 020 7946 0958.', 'Thanks, Paul Martin. I’ve got 020 7946 0958. The team will call you back soon.', 'Yes, that’s right. Thanks very much. Bye.', 'You’re welcome, thank you for calling Morel Heating. Goodbye.'],
+  fr: ['Vous parlez avec un assistant IA. Cet appel est enregistré afin que l’entreprise puisse mieux vous servir. Bonjour, merci d’avoir appelé Chauffage Morel. Comment puis-je vous aider aujourd’hui ?', 'Bonjour, je vous appelle parce que nous n’avons plus d’eau chaude depuis hier soir.', 'D’accord. Quel type de chaudière avez-vous ?', 'Oui, c’est une chaudière à gaz. Il y a un voyant rouge allumé.', 'Merci. Quelle est votre adresse ?', 'C’est au 12, rue du Canal.', 'Merci. Quel est votre nom, s’il vous plaît ?', 'Je m’appelle Paul Martin. Mon numéro, c’est le 06 39 98 24 17.', 'Merci, M. Martin. Je répète le numéro : 06 39 98 24 17. L’équipe va vous rappeler. Merci, et bonne journée.', 'Oui, c’est bien ça. Merci beaucoup, au revoir.', 'Au revoir, et merci.'],
 }
