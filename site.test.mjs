@@ -14,7 +14,7 @@ for (const lang of ['en', 'fr', 'in']) test(`${lang} page is whole`, () => {
 test('the Indian page never shows a euro price or the French sign-up, and the others never show rupees', () => {
   const html = (p) => readFileSync(`dist/${p}/index.html`, 'utf8')
   assert.ok(!/€|EUR|france\.salutdonna/.test(html('in').split('<script>\n')[0]))
-  assert.ok(html('in').includes('https://donna.salutdonna.com/signup') && html('in').includes('₹9'))
+  assert.ok(html('in').includes('https://donna.salutdonna.com/signup') && html('in').includes('₹9') && html('in').includes('₹8 a minute'))
   for (const p of ['en', 'fr']) assert.ok(!/₹|INR|donna\.salutdonna\.com\/signup/.test(html(p).split('<script>\n')[0]))
   assert.deepEqual(india.scenes.map((s) => s.id), en.scenes.map((s) => s.id))
 })
