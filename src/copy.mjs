@@ -175,8 +175,8 @@ export const india = {
   description: 'Donna answers your company’s phone day and night, in English or Hindi, and writes down who called and why. ₹9 a minute.',
   hear: null, scenes, // no sample call: the recordings on the other pages are not of the Indian service
   cards: swap(swap(en.cards, 0, ['Day and night.', 'Lunch, festivals, Sunday evening. <b>She picks up.</b>']), 1, ['Namaste. Hello.', 'She talks with your callers <b>in Hindi or English.</b>']),
-  bill: [en.bill[0], en.bill[1], [en.bill[2][0], '₹750 a month'], [en.bill[3][0], '₹9 a minute']],
+  bill: [en.bill[0], en.bill[1], [en.bill[2][0], '₹750 a month'], ['Calls she answers', '₹9 a minute'], ['Calls she makes in India', '₹8 a minute']],
   tryNote: 'We offer a limited number of free trials each day. The sign-up page tells you if one is available. If not, ₹90 buys about ten minutes.',
-  bigPrice: '₹9', priceLead: 'Plus ₹750 a month for her phone number. <b>No monthly plan.</b>', totalStart: '₹2,910',
+  bigPrice: '₹9', priceLead: 'Plus ₹750 a month for her phone number. <b>No monthly plan.</b> Calls she makes to numbers in India cost ₹8 a minute, counted in 30-second steps, after a short identity check.', totalStart: '₹2,910',
   faq: swap(en.faq, 0, [en.faq[0][0], 'Yes. Talk to her in your browser, with no phone number and no card. When a free trial is available, your first 3 minutes cost nothing. After that, add credits from ₹90.']),
 }
