@@ -45,3 +45,14 @@ test('every page with a header shows the logo, with its name for screen readers'
 test('the Google ownership proof stays on the site: Google checks it again and drops us without it', () => {
   assert.equal(readFileSync('dist/google30e54f00cab2aaf1.html', 'utf8').trim(), 'google-site-verification: google30e54f00cab2aaf1.html')
 })
+test('search engines get facts that are also on the page, a title that fits, and every page in the sitemap', () => {
+  const map = readFileSync('dist/sitemap.xml', 'utf8')
+  for (const p of ['en', 'fr', 'in', 'en/agency-terms', 'fr/conditions-agences', 'en/legal-notice', 'fr/mentions-legales']) assert.ok(map.includes(`<loc>https://salutdonna.com/${p}/</loc>`), p)
+  for (const p of ['en', 'fr', 'in']) {
+    const html = readFileSync(`dist/${p}/index.html`, 'utf8'), text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, '')
+    const [, json] = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/), faq = JSON.parse(json)['@graph'].find((x) => x['@type'] === 'FAQPage').mainEntity
+    assert.ok(faq.length >= 6)
+    for (const q of faq) { assert.ok(text.includes(q.name), q.name); assert.ok(text.includes(q.acceptedAnswer.text), q.acceptedAnswer.text) }
+    assert.ok(html.match(/<title>([^<]*)/)[1].length <= 60); assert.ok(html.match(/name="description" content="([^"]*)/)[1].length <= 160)
+  }
+})

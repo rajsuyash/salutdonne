@@ -37,7 +37,7 @@ notices.push(
 )
 
 export const noticePage = (n, css) => `<!doctype html>
-<html lang="${n.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${n.title} | Salut Donna</title><link rel="canonical" href="https://salutdonna.com/${n.path}/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>${css}
+<html lang="${n.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${n.title} | Salut Donna</title><link rel="canonical" href="https://salutdonna.com/${n.path}/">${[[n.lang, `/${n.path}/`], [n.other[1] === 'English' ? 'en' : 'fr', n.other[0]]].map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="https://salutdonna.com${u}">`).join('')}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>${css}
 .top nav.ln-lang a{display:inline}.ln-page{max-width:720px;padding-block:72px 96px}.ln-page h2{font-size:21px;line-height:1.3;margin:40px 0 8px}.ln-page p{margin:0 0 6px;overflow-wrap:anywhere}</style></head><body>
 <header class="top w"><strong><a href="${n.home}"><img src="/img/logo.webp" width="640" height="98" alt="Salut Donna"></a></strong><nav class="ln-lang"><a href="${n.other[0]}">${n.other[1]}</a></nav></header>
 <main class="w ln-page"><h1>${n.title}</h1>${n.parts.map(([h, ps]) => `<section><h2>${h}</h2>${ps.map((p) => `<p>${p}</p>`).join('')}</section>`).join('')}<p style="margin-top:40px"><a class="l" href="${n.home}">${n.back}</a></p></main></body></html>`
