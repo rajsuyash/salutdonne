@@ -56,3 +56,7 @@ test('search engines get facts that are also on the page, a title that fits, and
     assert.ok(html.match(/<title>([^<]*)/)[1].length <= 60); assert.ok(html.match(/name="description" content="([^"]*)/)[1].length <= 160)
   }
 })
+test('www goes to the one address before any other rule', () => {
+  const rules = readFileSync('dist/.htaccess', 'utf8').split('\n').filter((l) => l.startsWith('Rewrite'))
+  assert.match(rules[1], /HTTP_HOST.*www/); assert.match(rules[2], /https:\/\/salutdonna\.com\/\$1 \[R=301,L\]/)
+})
