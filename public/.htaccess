@@ -3,6 +3,9 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# One address only: a second copy at www makes search engines choose between the two.
+RewriteCond %{HTTP_HOST} ^www\.salutdonna\.com$ [NC]
+RewriteRule ^(.*)$ https://salutdonna.com/$1 [R=301,L]
 # Country from the visitor's IP address. An Indian visitor gets the Indian page, unless they chose the euro prices (kept for 30 days).
 RewriteCond %{QUERY_STRING} (^|&)region=eu(&|$)
 RewriteRule ^(en|fr)/$ - [CO=region:eu:.salutdonna.com:43200:/:secure,L]
