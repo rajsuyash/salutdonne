@@ -9,6 +9,16 @@ test('the legal notice names the publisher, the director and the host, and every
   for (const p of ['fr/mentions-legales', 'en/legal-notice']) for (const w of ['DONNA.AI LABS PRIVATE LIMITED', 'U62013DL2026PTC464877', 'Vipul Shaily', 'Hostinger International Ltd', '+91 99530 41439']) assert.ok(readFileSync(`dist/${p}/index.html`, 'utf8').includes(w), `${p}: ${w}`)
   for (const [p, to] of [['fr', '/fr/mentions-legales/'], ['en', '/en/legal-notice/'], ['in', '/en/legal-notice/']]) assert.ok(readFileSync(`dist/${p}/index.html`, 'utf8').includes(`href="${to}"`))
 })
+test('the agency terms are whole in both languages: every paragraph of the approved text, the same 13 sections and 5 data points', () => {
+  const plain = (h) => h.replace(/<[^>]+>/g, '\n').replace(/&lt;/g, '<').replace(/&amp;/g, '&')
+  for (const [lang, p] of [['en', 'en/agency-terms'], ['fr', 'fr/conditions-agences']]) {
+    const text = plain(readFileSync(`dist/${p}/index.html`, 'utf8')), lines = readFileSync(`src/terms/${lang}.md`, 'utf8').split('\n').map((l) => l.replace(/^#+ /, '').trim()).filter(Boolean)
+    assert.ok(lines.length > 50)
+    for (const l of lines) assert.ok(text.includes(l), `${p}: ${l.slice(0, 60)}`)
+    assert.equal(lines.filter((l) => /^\d+\. /.test(l)).length, 13); assert.equal(lines.filter((l) => /^[A-E]\. /.test(l)).length, 5)
+    assert.ok(text.includes('Version 2027-01'))
+  }
+})
 test('every rupee price on the Indian page is said to be before GST', () => {
   const html = readFileSync('dist/in/index.html', 'utf8')
   assert.ok(html.includes('Prices are before 18% GST.') && html.includes('An estimate before 18% GST'))
