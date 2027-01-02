@@ -15,4 +15,7 @@ for (const n of notices) {
   mkdirSync(`dist/${n.path}`, { recursive: true })
   writeFileSync(`dist/${n.path}/index.html`, noticePage(n, read('src/style.css')))
 }
+// Every page, so a new one can never be forgotten.
+const pages = [en, fr, india, ...notices].map((x) => `<url><loc>https://salutdonna.com/${x.path}/</loc></url>`).join('')
+writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages}</urlset>\n`)
 console.log('built dist/en, dist/fr and dist/in')

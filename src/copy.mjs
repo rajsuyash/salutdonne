@@ -2,12 +2,12 @@
 export const en = {
   lang: 'en', path: 'en', hreflang: 'en', app: 'https://france.salutdonna.com', img: '', other: 'fr', otherName: 'Français', locale: 'en_IE',
   money: { rate: .4, number: 2, currency: 'EUR', locale: 'en-IE' }, region: ['Prices in rupees, for India', '/in/'],
-  title: 'Salut Donna: the AI phone agent for small and mid-size companies',
-  description: 'Donna answers your company’s phone day and night, and writes down who called and why. €0.40 a minute. Designed and built in Paris.',
+  title: 'AI receptionist for small business | Salut Donna',
+  description: 'An AI receptionist that answers your company’s phone day and night, and writes down who called and why. €0.40 a minute, no monthly plan.',
   nav: ['Your company', 'Pricing', 'Sign in'], navLabel: 'Main', cta: 'Create my free account', price: 'Try her free',
   heroMore: 'She answers questions, takes messages, and shows you what was said.',
   heroAlt: 'The owner of a small manufacturing company and a machinist measuring a metal part at the workbench',
-  heroSub: 'The AI phone agent for small and mid-size companies', hero: ['Keep working.', 'Donna answers.'],
+  heroSub: 'The AI receptionist for small and mid-size companies', hero: ['Keep working.', 'Donna answers.'],
   say: 'The phone rings when your hands are full. With a client. At the machine. On a ladder. Donna picks up, answers what she can, and writes down the rest.',
   hear: ['Hear her', 'take a call.'], hearLead: 'No hot water since last night. Donna asks what she needs, and takes the number.', hearIn: ['In English', 'In French'], read: 'Read this call',
   hearNote: 'Test calls. The company is an example and the caller is a computer voice. Donna’s answers, and the time she takes to reply, are not edited.',
@@ -73,12 +73,12 @@ export const en = {
 export const fr = {
   lang: 'fr', path: 'fr', hreflang: 'fr', app: 'https://france.salutdonna.com', img: '', other: 'en', otherName: 'English', locale: 'fr_FR',
   money: { rate: .4, number: 2, currency: 'EUR', locale: 'fr-FR' }, region: ['Prix en roupies, pour l’Inde', '/in/'],
-  title: 'Salut Donna : l’agent téléphonique IA des petites et moyennes entreprises',
-  description: 'Donna répond au téléphone de votre entreprise, jour et nuit, et note qui a appelé et pourquoi. 0,40 € la minute. Conçu et développé à Paris.',
+  title: 'Standard téléphonique IA pour TPE et PME | Salut Donna',
+  description: 'Un standard téléphonique IA qui répond jour et nuit aux appels de votre entreprise, et note qui a appelé et pourquoi. 0,40 € la minute, sans abonnement.',
   nav: ['Votre entreprise', 'Tarifs', 'Connexion'], navLabel: 'Principal', cta: 'Créer mon compte gratuit', price: 'Essai gratuit',
   heroMore: 'Elle répond aux questions, prend les messages, et vous montre ce qui s’est dit.',
   heroAlt: 'La dirigeante d’une petite entreprise industrielle et un usineur mesurent une pièce en métal à l’établi',
-  heroSub: 'L’agent téléphonique IA des petites et moyennes entreprises', hero: ['Travaillez.', 'Donna répond.'],
+  heroSub: 'Le standard téléphonique IA des petites et moyennes entreprises', hero: ['Travaillez.', 'Donna répond.'],
   say: 'Le téléphone sonne quand vous avez les mains prises. Avec un client. À la machine. Sur une échelle. Donna décroche, répond à ce qu’elle sait, et note le reste.',
   hear: ['Écoutez-la', 'prendre un appel.'], hearLead: 'Plus d’eau chaude depuis hier soir. Donna pose les bonnes questions et note le numéro.', hearIn: ['En français', 'En anglais'], read: 'Lire cet appel',
   hearNote: 'Appels de test. L’entreprise est un exemple et l’appelant est une voix de synthèse. Les réponses de Donna, et le temps qu’elle met à répondre, ne sont pas retouchés.',
@@ -169,10 +169,10 @@ const scenes = [
 ]
 const swap = (list, i, v) => list.map((x, j) => (j === i ? v : x))
 export const india = {
-  ...en, path: 'in', hreflang: 'en-IN', app: 'https://donna.salutdonna.com', img: 'in-', locale: 'en_IN', other: null,
+  ...en, heroSub: 'The AI voice agent for small and mid-size companies', path: 'in', hreflang: 'en-IN', app: 'https://donna.salutdonna.com', img: 'in-', locale: 'en_IN', other: null,
   money: { rate: 9, number: 750, currency: 'INR', locale: 'en-IN' }, region: ['Prices in euros, for other countries', '/en/?region=eu'],
-  title: 'Salut Donna India: the AI phone agent for small and mid-size companies',
-  description: 'Donna answers your company’s phone day and night, in English or Hindi, and writes down who called and why. ₹9 a minute plus GST.',
+  title: 'AI voice agent for small business in India | Salut Donna',
+  description: 'An AI voice agent that answers your company’s phone day and night, in English or Hindi, and writes down who called and why. ₹9 a minute plus GST.',
   hear: null, scenes, // no sample call: the recordings on the other pages are not of the Indian service
   cards: swap(swap(en.cards, 0, ['Day and night.', 'Lunch, festivals, Sunday evening. <b>She picks up.</b>']), 1, ['Namaste. Hello.', 'She talks with your callers <b>in Hindi or English.</b>']),
   bill: [en.bill[0], en.bill[1], [en.bill[2][0], '₹750 a month + GST'], ['Calls she answers', '₹9 a minute + GST'], ['Calls she makes in India', '₹8 a minute + GST']],

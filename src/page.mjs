@@ -13,12 +13,20 @@ const player = (t) => (l, i) => `<div class="up" style="--d:${i}"><h3 id="h-${l}
 const scene = (t) => (s, i) => `<article class="sc" id="${s.id}" data-t="${s.time}"><figure><img src="/img/${t.img}${s.id}.webp" srcset="/img/${t.img}${s.id}-900.webp 900w, /img/${t.img}${s.id}.webp 1536w" sizes="(min-width:900px) 75vw, 92vw" alt="" style="object-position:${FOCUS[t.img + s.id] ?? '50% 0%'}" loading="lazy" width="1536" height="1024"></figure>
 <div class="tx"><p class="co"><time>${s.time}</time>${s.company}</p><h3>${s.title}</h3><div class="call">${s.call.map((x, j) => `<p class="ln ${j % 2 ? 'd' : 'c'}"><span class="vh">${j % 2 ? t.donna : t.caller}: </span>${x}</p>`).join('')}</div><dl class="note"><dt>${s.note[0]}</dt><dd>${s.note[1]}</dd><dd class="act">${s.note[2]}</dd></dl></div></article>`
 
+// What search engines read. Built from the words on the page, so it can never say something the page does not.
+const plain = (s) => tie(s).replace(/<[^>]+>/g, '')
+const facts = (t) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+  { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Salut Donna', legalName: 'DONNA.AI LABS PRIVATE LIMITED', url: `${SITE}/`, logo: `${SITE}/img/icon-512.png` },
+  { '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'Salut Donna', url: `${SITE}/`, publisher: { '@id': `${SITE}/#org` } },
+  { '@type': 'FAQPage', url: `${SITE}/${t.path}/`, inLanguage: t.hreflang, mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) },
+] }).replace(/</g, '\\u003c')}</script>`
+
 export const page = (t, css, js) => tie(`<!doctype html>
 <html lang="${t.path === 'in' ? t.hreflang : t.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${t.title}</title><meta name="description" content="${t.description}">
 <link rel="canonical" href="${SITE}/${t.path}/"><link rel="alternate" hreflang="en" href="${SITE}/en/"><link rel="alternate" hreflang="fr" href="${SITE}/fr/"><link rel="alternate" hreflang="en-IN" href="${SITE}/in/"><link rel="alternate" hreflang="x-default" href="${SITE}/en/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Salut Donna"><meta property="og:locale" content="${t.locale}"><meta property="og:title" content="${t.title}"><meta property="og:description" content="${t.description}"><meta property="og:url" content="${SITE}/${t.path}/"><meta property="og:image" content="${SITE}/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">`) + `<style>${css}</style></head>` + tie(`<body><script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon-180.png">`) + facts(t) + `<style>${css}</style></head>` + tie(`<body><script>document.documentElement.classList.add('js')</script>
 <header class="top w"><strong><img src="/img/logo.webp" width="640" height="98" alt="Salut Donna"></strong><nav aria-label="${t.navLabel}"><a href="#who">${t.nav[0]}</a><a href="#price">${t.nav[1]}</a><a href="${t.app}/signin">${t.nav[2]}</a>${t.other ? `<a href="/${t.other}/" hreflang="${t.other}" lang="${t.other}">${t.otherName}</a>` : ''}</nav></header>
 <div class="bar"><strong><a href="#main"><img src="/img/logo.webp" width="640" height="98" alt="Salut Donna"></a></strong><a class="btn" href="${signup(t, 'bar')}">${t.cta}</a></div>
 <main id="main">
