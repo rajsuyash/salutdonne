@@ -42,3 +42,6 @@ test('every page with a header shows the logo, with its name for screen readers'
     assert.equal(readFileSync(`dist/${p}/index.html`, 'utf8').split('<img src="/img/logo.webp" width="640" height="98" alt="Salut Donna">').length - 1, n, p)
   assert.ok(existsSync('dist/img/logo.webp'))
 })
+test('the Google ownership proof stays on the site: Google checks it again and drops us without it', () => {
+  assert.equal(readFileSync('dist/google30e54f00cab2aaf1.html', 'utf8').trim(), 'google-site-verification: google30e54f00cab2aaf1.html')
+})
