@@ -10,7 +10,7 @@ h2{font-size:clamp(42px,6.7vw,96px);line-height:1.04;letter-spacing:-.018em}h3{f
 :focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}.btn:focus-visible{border-radius:99px}
 .w{padding-inline:var(--gut)}.c{text-align:center}section{position:relative}
 /* bar */
-.top{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;height:64px}.top strong,.bar strong{font-size:19px;font-weight:600;letter-spacing:-.03em}.top nav a{font-size:14px;text-decoration:none;margin-left:clamp(16px,2.4vw,34px);padding:12px 0}.top nav a:hover{text-decoration:underline}
+.top{position:absolute;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;height:64px}.top strong img,.bar strong img{width:auto;height:22px}.top strong,.bar strong{flex:none}@media(max-width:480px){.top strong img,.bar strong img{height:16px}}.top nav a{font-size:14px;text-decoration:none;margin-left:clamp(16px,2.4vw,34px);padding:12px 0}.top nav a:hover{text-decoration:underline}
 .bar{position:fixed;z-index:20;top:12px;left:50%;width:min(1024px,calc(100% - 24px));height:56px;border-radius:28px;background:#ffffffeb;backdrop-filter:saturate(1.8) blur(20px);box-shadow:0 0 0 1px #0000000f,0 8px 28px #00000014;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 24px;transform:translate(-50%,-90px);visibility:hidden;transition:transform .5s var(--out),visibility .5s}.bar.on{transform:translate(-50%,0);visibility:visible}.bar strong a{text-decoration:none}
 /* hero */
 .hero{height:100svh;min-height:620px;overflow:hidden;background:#d9d9d8}.hero>img{position:absolute;inset:0;width:100%;height:112%;object-fit:cover;object-position:60% 35%;transform:translateY(calc(var(--h,0)*-9%)) scale(1.02)}
@@ -65,3 +65,4 @@ h2{font-size:clamp(42px,6.7vw,96px);line-height:1.04;letter-spacing:-.018em}h3{f
 .try .note{font-size:14px;line-height:1.45;color:var(--grey);max-width:38em;margin:20px 0 0;padding:0;border:0}
 .hear{padding-block:0 clamp(100px,16vh,170px)}.hear .lead{margin-top:20px}.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start;margin-top:clamp(36px,6vh,60px)}.two h3{font-size:21px;margin-bottom:14px}.two audio{display:block;width:100%;height:54px;margin-bottom:22px}.two summary{font-size:17px;padding:16px 0}.two details p{font-size:17px;padding:0 0 12px}.two details b{color:var(--ink);font-weight:600}
 @media(max-width:899px){.two{grid-template-columns:1fr}}
+@media(max-width:480px){.bar{padding-left:14px}}

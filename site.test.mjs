@@ -37,3 +37,8 @@ test('the Indian page never shows a euro price or the French sign-up, and the ot
   for (const p of ['en', 'fr']) assert.ok(!/₹|INR|donna\.salutdonna\.com\/signup/.test(html(p).split('<script>\n')[0]))
   assert.deepEqual(india.scenes.map((s) => s.id), en.scenes.map((s) => s.id))
 })
+test('every page with a header shows the logo, with its name for screen readers', () => {
+  for (const [p, n] of [['en', 2], ['fr', 2], ['in', 2], ['en/agency-terms', 1], ['fr/conditions-agences', 1], ['en/legal-notice', 1], ['fr/mentions-legales', 1]])
+    assert.equal(readFileSync(`dist/${p}/index.html`, 'utf8').split('<img src="/img/logo.webp" width="640" height="98" alt="Salut Donna">').length - 1, n, p)
+  assert.ok(existsSync('dist/img/logo.webp'))
+})
