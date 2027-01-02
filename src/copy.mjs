@@ -66,8 +66,8 @@ export const en = {
     ['How do I stop?', 'Remove your agent and release the number in your dashboard. There is no monthly plan to cancel: you pay as you go.'],
   ],
   end: ['Let Donna get', 'the next one.'], endLead: 'Opening an account is free. You only pay for the credits you add.',
-  legal: ['Terms', 'Privacy', 'Refunds', 'Help', 'Contact'], legalLabel: 'Legal',
-  imprint: 'Donna AI Labs Private Limited. The photographs were made with AI and do not show real customers.',
+  legal: ['Terms', 'Privacy', 'Refunds', 'Help', 'Contact'], legalLabel: 'Legal', notice: ['Legal notice', '/en/legal-notice/'],
+  imprint: 'DONNA.AI LABS PRIVATE LIMITED. The photographs were made with AI and do not show real customers.',
 }
 
 export const fr = {
@@ -137,8 +137,8 @@ export const fr = {
     ['Comment arrêter ?', 'Supprimez votre agent et rendez le numéro dans votre tableau de bord. Pas d’abonnement à résilier : vous payez à l’usage.'],
   ],
   end: ['Laissez Donna', 'prendre le prochain.'], endLead: 'L’ouverture du compte est gratuite. Vous ne payez que les crédits que vous ajoutez.',
-  legal: ['Conditions', 'Confidentialité', 'Remboursements', 'Aide', 'Contact'], legalLabel: 'Informations légales',
-  imprint: 'Donna AI Labs Private Limited. Les photographies ont été créées par IA et ne montrent pas de vrais clients.',
+  legal: ['Conditions', 'Confidentialité', 'Remboursements', 'Aide', 'Contact'], legalLabel: 'Informations légales', notice: ['Mentions légales', '/fr/mentions-legales/'],
+  imprint: 'DONNA.AI LABS PRIVATE LIMITED. Les photographies ont été créées par IA et ne montrent pas de vrais clients.',
 }
 
 // The two sample calls (public/audio), word for word. Recorded 2026-12-27 on the set-up customers get; the company, the caller and the numbers are made up.
@@ -172,11 +172,11 @@ export const india = {
   ...en, path: 'in', hreflang: 'en-IN', app: 'https://donna.salutdonna.com', img: 'in-', locale: 'en_IN', other: null,
   money: { rate: 9, number: 750, currency: 'INR', locale: 'en-IN' }, region: ['Prices in euros, for other countries', '/en/?region=eu'],
   title: 'Salut Donna India: the AI phone agent for small and mid-size companies',
-  description: 'Donna answers your company’s phone day and night, in English or Hindi, and writes down who called and why. ₹9 a minute.',
+  description: 'Donna answers your company’s phone day and night, in English or Hindi, and writes down who called and why. ₹9 a minute plus GST.',
   hear: null, scenes, // no sample call: the recordings on the other pages are not of the Indian service
   cards: swap(swap(en.cards, 0, ['Day and night.', 'Lunch, festivals, Sunday evening. <b>She picks up.</b>']), 1, ['Namaste. Hello.', 'She talks with your callers <b>in Hindi or English.</b>']),
-  bill: [en.bill[0], en.bill[1], [en.bill[2][0], '₹750 a month'], ['Calls she answers', '₹9 a minute'], ['Calls she makes in India', '₹8 a minute']],
-  tryNote: 'We offer a limited number of free trials each day. The sign-up page tells you if one is available. If not, ₹90 buys about ten minutes.',
-  bigPrice: '₹9', priceLead: 'Plus ₹750 a month for her phone number. <b>No monthly plan.</b> Calls she makes to numbers in India cost ₹8 a minute, counted in 30-second steps, after a short identity check.', totalStart: '₹2,910',
-  faq: swap(en.faq, 0, [en.faq[0][0], 'Yes. Talk to her in your browser, with no phone number and no card. When a free trial is available, your first 3 minutes cost nothing. After that, add credits from ₹90.']),
+  bill: [en.bill[0], en.bill[1], [en.bill[2][0], '₹750 a month + GST'], ['Calls she answers', '₹9 a minute + GST'], ['Calls she makes in India', '₹8 a minute + GST']],
+  tryNote: 'We offer a limited number of free trials each day. The sign-up page tells you if one is available. If not, ₹90 plus GST buys about ten minutes.',
+  bigPrice: '₹9', priceLead: 'Plus ₹750 a month for her phone number. <b>No monthly plan.</b> Calls she makes to numbers in India cost ₹8 a minute, counted in 30-second steps, after a short identity check. Prices are before 18% GST.', estimate: 'An estimate before 18% GST: call minutes plus one phone number.', totalStart: '₹2,910',
+  faq: swap(en.faq, 0, [en.faq[0][0], 'Yes. Talk to her in your browser, with no phone number and no card. When a free trial is available, your first 3 minutes cost nothing. After that, add credits from ₹90 plus GST.']),
 }
