@@ -37,5 +37,5 @@ ${t.hear ? `<section class="hear w" id="hear"><h2 class="up">${lines(t.hear)}</h
 <section class="par w c"><h2 class="up">${lines(t.paris)}</h2><p class="lead up" style="--d:1">${t.parisLead}</p></section>
 <section class="res up"><div><h3>${t.resell}</h3><p class="lead">${t.resellLead}</p></div><a class="l" href="https://admin.salutdonna.com/signup">${t.resellCta}</a></section>
 <section class="end w c"><h2 class="up">${lines(t.end)}</h2><p class="lead up" style="--d:1">${t.endLead}</p><a class="btn up" style="--d:2" href="${signup(t, 'end')}">${t.cta}</a></section></main>
-<footer class="w"><div><nav aria-label="${t.legalLabel}">${t.legal.map((x, i) => `<a href="${t.app}/${LEGAL[i]}">${x}</a>`).join('')}</nav><p><a href="${t.region[1]}">${t.region[0]}</a></p><p>${t.imprint}</p></div></footer>
+<footer class="w"><div><nav aria-label="${t.legalLabel}">${t.legal.map((x, i) => `<a href="${t.app}/${LEGAL[i]}">${x}</a>`).join('')}<a href="${t.notice[1]}">${t.notice[0]}</a></nav><p><a href="${t.region[1]}">${t.region[0]}</a></p><p>${t.imprint}</p></div></footer>
 `) + `<script>${js}</script></body></html>`

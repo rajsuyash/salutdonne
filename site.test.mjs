@@ -5,6 +5,15 @@ import { en, fr, india } from './src/copy.mjs'
 
 const shape = (v) => (Array.isArray(v) ? v.map(shape) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, shape(x)])) : typeof v)
 test('both languages have the same shape', () => assert.deepEqual(shape(fr), shape(en)))
+test('the legal notice names the publisher, the director and the host, and every page links to it', () => {
+  for (const p of ['fr/mentions-legales', 'en/legal-notice']) for (const w of ['DONNA.AI LABS PRIVATE LIMITED', 'U62013DL2026PTC464877', 'Vipul Shaily', 'Hostinger International Ltd', '+91 99530 41439']) assert.ok(readFileSync(`dist/${p}/index.html`, 'utf8').includes(w), `${p}: ${w}`)
+  for (const [p, to] of [['fr', '/fr/mentions-legales/'], ['en', '/en/legal-notice/'], ['in', '/en/legal-notice/']]) assert.ok(readFileSync(`dist/${p}/index.html`, 'utf8').includes(`href="${to}"`))
+})
+test('every rupee price on the Indian page is said to be before GST', () => {
+  const html = readFileSync('dist/in/index.html', 'utf8')
+  assert.ok(html.includes('Prices are before 18% GST.') && html.includes('An estimate before 18% GST'))
+  for (const row of html.matchAll(/<dd>(₹[^<]*)<\/dd>/g)) assert.match(row[1], /GST/)
+})
 for (const lang of ['en', 'fr', 'in']) test(`${lang} page is whole`, () => {
   const html = readFileSync(`dist/${lang}/index.html`, 'utf8')
   assert.ok(!/undefined|\[object/.test(html.split('<script>\n')[0].replace(/<style>[\s\S]*?<\/style>/, '')))
